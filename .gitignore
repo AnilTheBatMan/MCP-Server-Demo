@@ -5,7 +5,6 @@
 
 # Runtime data & logs (commit sanitized copies under artifacts/ instead)
 data/
-logs/
 
 # Python artifacts
 __pycache__/

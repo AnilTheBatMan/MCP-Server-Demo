@@ -1,0 +1,24 @@
+[project]
+name = "mcp-assignment"
+version = "0.1.0"
+description = "Custom FastMCP server with Internet lookup, sandboxed file CRUD, Prefab UI dashboard, safety guards, and contract tests."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp[apps]>=3.1.0",
+    # Prefab is under active development; pin exact version after installing (e.g. prefab-ui==0.15.0)
+    "prefab-ui>=0.15.0",
+    "httpx>=0.28.0",
+    "python-dotenv>=1.0.1",
+    "google-genai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

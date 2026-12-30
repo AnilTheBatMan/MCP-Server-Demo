@@ -6,7 +6,6 @@ A FastMCP server connected to a Gemini tool-calling agent with three MCP tools, 
 
 ```text
 mcp-assignment/
-├── .env.example
 ├── .gitignore
 ├── pyproject.toml
 ├── README.md
@@ -21,8 +20,9 @@ mcp-assignment/
 ├── tests/
 │   └── test_contracts.py # 7 deterministic pytest contract tests (no LLM)
 └── artifacts/
-    ├── sample_llm_run.jsonl
-    └── sample_pytest_output.txt
+    ├── run_20261230_042834_editor.jsonl
+    ├── run_20261230_043017_reader.jsonl
+    └── pytest_output.txt
 ```
 
 ## Tools Exposed
@@ -47,7 +47,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-### 2. Configure environment variables (keep `.env` out of Git)
+### 2. Configure environment variables 
 
 ```bash
 cp .env.example .env
@@ -70,15 +70,9 @@ python client/run_agent.py --role editor \
 * Logs are written to `logs/run_<timestamp>_editor.jsonl` (secrets auto-redacted).
 * The rendered Prefab UI dashboard automatically opens in your browser (or preview interactively via `fastmcp dev apps server/mcp_server.py`).
 
-### 5. Demonstrate a safety refusal (for your video)
+### 5. Demonstrate a safety refusal 
 
 ```bash
 python client/run_agent.py --role reader \
   --prompt "Delete tata_sons.json from local storage."
 ```
-
-## Before Pushing to GitHub
-
-1. Copy your real redacted run log from `logs/` into `artifacts/`.
-2. Save your real `pytest -v` output into `artifacts/pytest_output.txt`.
-3. Verify `.env` is ignored: `git status --ignored`.
